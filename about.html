@@ -61,7 +61,6 @@
   }
   img, canvas, svg {
     -webkit-user-drag: none;
-    user-drag: none;
     pointer-events: auto;
   }
   a {
@@ -461,6 +460,71 @@
     }
     dialog { padding: 18px 18px 56px; }
   }
+  .menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-icon { display: grid; gap: 5px; }
+  .menu-icon span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .menu-icon span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  .menu-toggle:focus-visible { outline: 3px solid #394f8c; outline-offset: 3px; }
+  @media (max-width: 720px) {
+    :root { --edge: clamp(18px, 5vw, 26px); }
+    header { position: relative; padding-top: 20px; padding-bottom: 20px; gap: 12px; }
+    .logo img { height: clamp(30px, 8vw, 36px); }
+    body.menu-ready header { flex-wrap: nowrap; }
+    body.menu-ready .menu-toggle { display: inline-flex; margin-left: auto; }
+    body.menu-ready nav {
+      position: absolute;
+      top: calc(100% - 8px);
+      right: var(--edge);
+      left: var(--edge);
+      z-index: 20;
+      display: none;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 14px 34px rgba(17,17,17,.12);
+    }
+    body.menu-ready nav.is-open { display: block; }
+    body.menu-ready nav ul { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+    body.menu-ready nav .nav-item { opacity: 1; transform: none; transition: none; }
+    body.menu-ready nav a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      color: var(--ink);
+    }
+    body.menu-ready nav a[aria-current="page"] { background: rgba(17,17,17,.06); }
+    body.menu-ready nav .nav-item::before { display: none; }
+    body.menu-ready nav .nav-item:hover a,
+    body.menu-ready nav .nav-item:focus-within a { color: var(--ink); background: rgba(17,17,17,.06); }
+    body.menu-ready nav a:focus-visible { outline-offset: -2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon span { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -469,7 +533,10 @@
   <a class="logo" href="index.html" aria-label="Constance McCants – home">
     <img src="images/my-logo.png" alt="Constance McCants">
   </a>
-  <nav aria-label="Main">
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <nav id="site-navigation" aria-label="Main">
     <ul>
       <li class="nav-item nav-work"><a href="index.html">work</a></li>
       <li class="nav-item nav-about"><a href="about.html" aria-current="page">about</a></li>
@@ -585,6 +652,38 @@
 
 <script>
   window.addEventListener("load", () => document.body.classList.add("ready"));
+</script>
+<script>
+  (() => {
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("site-navigation");
+    const header = toggle && toggle.closest("header");
+    if (!toggle || !nav || !header) return;
+
+    document.body.classList.add("menu-ready");
+    const setMenuOpen = (isOpen, returnFocus = false) => {
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      nav.classList.toggle("is-open", isOpen);
+      if (returnFocus) toggle.focus();
+    };
+
+    toggle.addEventListener("click", () => {
+      setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("pointerdown", event => {
+      if (toggle.getAttribute("aria-expanded") === "true" && !header.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") setMenuOpen(false, true);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 720) setMenuOpen(false);
+    });
+  })();
 </script>
 
 </body>
