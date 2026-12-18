@@ -1,17 +1,22 @@
 User-agent: *
 Allow: /
+Disallow: /private-archive/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /private-archive/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /private-archive/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /private-archive/
 
 User-agent: Slurp
 Allow: /
+Disallow: /private-archive/
 
 User-agent: GPTBot
 Disallow: /

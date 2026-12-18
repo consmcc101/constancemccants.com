@@ -1,0 +1,3 @@
+# Keep full-resolution/private artwork out of the public GitHub Pages build.
+exclude:
+  - private-archive/
