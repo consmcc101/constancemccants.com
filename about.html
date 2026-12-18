@@ -169,6 +169,25 @@
     opacity: 1;
     transform: translate(-50%, -50%) scale(1) rotate(-12deg);
   }
+  .nav-faq::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 100px;
+    height: 100px;
+    background: url("images/Shapes-07.png") center/contain no-repeat;
+    transform: translate(-50%, -50%) scale(0.65) rotate(-12deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s ease, transform .24s ease;
+    z-index: 0;
+  }
+  .nav-faq:hover::before,
+  .nav-faq:focus-within::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-12deg);
+  }
   nav a {
     position: relative;
     z-index: 1;

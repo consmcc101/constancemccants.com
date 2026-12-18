@@ -52,6 +52,7 @@
   .logo { display: block; flex: 0 0 auto; line-height: 0; }
   .logo img { display: block; width: auto; height: clamp(30px, 3.7vw, 56px); }
   nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(18px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+  .nav-item { position: relative; }
   nav a {
     position: relative;
     z-index: 1;
@@ -65,6 +66,25 @@
     text-decoration: none;
   }
   nav a[aria-current="page"] { border-bottom: 1px solid var(--ink); }
+  .nav-faq::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 100px;
+    height: 100px;
+    background: url("images/Shapes-07.png") center/contain no-repeat;
+    transform: translate(-50%, -50%) scale(0.65) rotate(-12deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s ease, transform .24s ease;
+    z-index: 0;
+  }
+  .nav-faq:hover::before,
+  .nav-faq:focus-within::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-12deg);
+  }
   .menu-toggle {
     display: none;
     width: 48px;
@@ -150,6 +170,7 @@
     body.menu-ready nav ul { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
     body.menu-ready nav a { display: flex; align-items: center; min-height: 48px; padding: 12px 14px; border-radius: 9px; }
     body.menu-ready nav a[aria-current="page"] { background: rgba(17,17,17,.06); }
+    body.menu-ready nav .nav-faq::before { display: none; }
     body.menu-ready nav a:hover, body.menu-ready nav a:focus-visible { color: var(--ink); background: rgba(17,17,17,.06); }
     body.menu-ready nav a:focus-visible { outline-offset: -2px; }
     .faq-page { padding-top: 36px; padding-bottom: 60px; }
@@ -170,10 +191,10 @@
   </button>
   <nav id="site-navigation" aria-label="Main">
     <ul>
-      <li><a href="index.html">work</a></li>
-      <li><a href="about.html">about</a></li>
-      <li><a href="shop.html">shop</a></li>
-      <li><a href="faq.html" aria-current="page">faq</a></li>
+      <li class="nav-item nav-work"><a href="index.html">work</a></li>
+      <li class="nav-item nav-about"><a href="about.html">about</a></li>
+      <li class="nav-item nav-shop"><a href="shop.html">shop</a></li>
+      <li class="nav-item nav-faq"><a href="faq.html" aria-current="page">faq</a></li>
     </ul>
   </nav>
 </header>
