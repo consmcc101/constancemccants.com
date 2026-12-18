@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
 
 User-agent: Googlebot
 Allow: /
@@ -58,4 +58,4 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-Sitemap: https://www.constancemccants.com/sitemap.xml
+Sitemap: https://constancemccants.com/sitemap.xml
